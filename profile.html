@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #232f3e;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html" style="color: #fff; font-weight: bold;">E-Shop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" style="color: #fff;">Home</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="product-list.html" style="color: #fff;">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html" style="color: #fff;">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="wishlist.html" style="color: #fff;">Wishlist</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" style="color: #fff;">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="signup.html" style="color: #fff;">Sign Up</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html" style="color: #fff;">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+<div class="container mt-4" style="padding-top: 50px;">
+    <h2>User Profile</h2>
+    
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <h5>Profile Details</h5>
+            <div class="card p-4">
+            <div id="profileDetails">
+                <p>Please login to view your profile.</p>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+    <div class="row mt-4 justify-content-center">
+            <div class="col-md-12">
+                <button class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <h5>Orders History</h5>
+                <div id="ordersHistory">
+                    <p>No orders yet.</p>
+                </div>
+            </div>
+        </div>
+
+ </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check if user is logged in, redirect to login if not
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getCurrentUser();
+            const profileDetails = document.getElementById('profileDetails');
+            const logoutBtn = document.querySelector('.btn-danger');
+
+            if (user) {
+                profileDetails.innerHTML = `
+                    <p class="card-text"><strong>Name:</strong> ${user.name}</p>
+                    <p class="card-text"><strong>Email:</strong> ${user.email}</p>
+                    <p class="card-text"><strong>Phone:</strong> ${user.phone}</p>
+                `;
+            }
+
+            logoutBtn.addEventListener('click', function() {
+                logoutUser();
+                window.location.href = 'index.html';
+            });
+
+            displayOrderHistory();
+        });
+
+        function displayOrderHistory() {
+            const ordersHistory = document.getElementById('ordersHistory');
+            const orderHistory = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+
+            if (orderHistory.length === 0) {
+                ordersHistory.innerHTML = '<p class="card-text">No orders yet.</p>';
+                return;
+            }
+
+            ordersHistory.innerHTML = `
+                <div class="row">
+                    ${orderHistory.reverse().map(order => {
+                        const subtotal = order.products.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                        const shipping = subtotal > 50 ? 0 : 5.99;
+                        const tax = subtotal * 0.08;
+                        const total = subtotal + shipping + tax;
+                        return `
+                        <div class="col-12 mb-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Order #${order.orderId}</h6>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <p class="card-text mb-1"><strong>Date:</strong> ${new Date(order.date).toLocaleDateString()}</p>
+                                            <p class="card-text mb-1"><strong>Status:</strong> <span class="badge bg-${order.status === 'Delivered' ? 'success' : order.status === 'Shipped' ? 'primary' : 'warning'}">${order.status}</span></p>
+                                            <p class="card-text mb-1"><strong>Payment:</strong> ${order.paymentMethod}</p>
+                                            <p class="card-text mb-1"><strong>Total:</strong> $${total.toFixed(2)}</p>
+                                            <p class="card-text mb-1"><strong>Items:</strong> ${order.products.reduce((sum, item) => sum + item.quantity, 0)}</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <p class="card-text mb-2"><strong>Address:</strong><br><small>${order.deliveryAddress.address}</small></p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card-text">
+                                                <strong>Products:</strong>
+                                                ${order.products.map(item => `
+                                                    <div class="d-flex align-items-center mb-1">
+                                                        <img src="${item.images[0]}" alt="${item.name}" class="me-2" style="width: 30px; height: 30px; object-fit: cover;">
+                                                        <small>${item.name} (Qty: ${item.quantity})</small>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

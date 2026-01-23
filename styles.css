@@ -1,0 +1,136 @@
+/* Custom styles inspired by Amazon */
+body {
+    font-family: 'Amazon Ember', Arial, sans-serif;
+    background-color: #f3f3f3;
+    color: #111;
+}
+
+.navbar {
+    background-color: #232f3e;
+    color: #fff;
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: bold;
+}
+
+.navbar-nav .nav-link {
+    color: #fff !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+    background-color: #ff9900;
+    border-color: #ff9900;
+    color: #111;
+}
+
+.btn-primary:hover {
+    background-color: #e68a00;
+    border-color: #e68a00;
+}
+
+.btn-success {
+    background-color: #ff9900;
+    border-color: #ff9900;
+}
+
+.btn-success:hover {
+    background-color: #e68a00;
+    border-color: #e68a00;
+}
+
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}
+
+.product-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.rating {
+    color: #ffa500;
+}
+
+.price {
+    font-weight: bold;
+    color: #b12704;
+}
+
+.filter-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.product-grid .card {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.total-price {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #b12704;
+}
+
+.form-control:focus {
+    border-color: #ff9900;
+    box-shadow: 0 0 0 0.2rem rgba(255, 153, 0, 0.25);
+}
+
+/* Order History Table Styles */
+#ordersHistory table {
+    width: auto;
+    table-layout: auto;
+}
+
+#ordersHistory td {
+    word-wrap: break-word;
+    white-space: normal;
+    max-width: 200px;
+}
+
+#ordersHistory th {
+    white-space: nowrap;
+}
+
+/* Order History Card */
+#ordersHistory {
+    width: fit-content;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .container-fluid .row .col-md-2 {
+        display: none;
+    }
+    .container-fluid .row .col-md-9 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    /* Add horizontal scroll bar to order history table on mobile */
+    #ordersHistory .table-responsive {
+        overflow-x: auto;
+    }
+    .filter-section {
+        padding: 20px;
+    }
+}
