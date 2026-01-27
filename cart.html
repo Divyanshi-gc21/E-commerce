@@ -6,6 +6,18 @@
     <title>Shopping Cart</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check if user is logged in, redirect based on state before page loads
+        if (!isLoggedIn()) {
+            if (localStorage.getItem('justLoggedOut') === 'true') {
+                window.location.href = 'login.html';
+            } else {
+                window.location.href = 'signup.html';
+            }
+        }
+    </script>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #232f3e;">
@@ -59,10 +71,27 @@
     <script src="script.js"></script>
     <script src="cart.js"></script>
     <script>
-        // Check if user is logged in, redirect to login if not
+        // Check if user is logged in, redirect based on state
         if (!isLoggedIn()) {
-            window.location.href = 'login.html';
+            if (localStorage.getItem('justLoggedOut') === 'true') {
+                localStorage.removeItem('justLoggedOut');
+                window.location.href = 'login.html';
+            } else {
+                window.location.href = 'signup.html';
+            }
         }
+
+        // Listen for storage changes (e.g., logout or account deletion)
+        window.addEventListener('storage', function(e) {
+            if (!isLoggedIn()) {
+                if (localStorage.getItem('justLoggedOut') === 'true') {
+                    localStorage.removeItem('justLoggedOut');
+                    window.location.href = 'login.html';
+                } else {
+                    window.location.href = 'signup.html';
+                }
+            }
+        });
     </script>
 </body>
 </html>

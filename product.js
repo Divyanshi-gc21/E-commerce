@@ -96,5 +96,13 @@ function displayRelatedProducts(product) {
 }
 
 function buyNow() {
-    window.location.href = 'checkout.html';
+    if (!isLoggedIn()) {
+        if (getUsers().length === 0) {
+            window.location.href = 'signup.html';
+        } else {
+            window.location.href = 'login.html';
+        }
+    } else {
+        window.location.href = 'checkout.html';
+    }
 }
