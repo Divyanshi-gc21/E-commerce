@@ -58,5 +58,11 @@
     <script src="data.js"></script>
     <script src="script.js"></script>
     <script src="cart.js"></script>
+    <script>
+        // Check if user is logged in, redirect to login if not
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
 </body>
 </html>

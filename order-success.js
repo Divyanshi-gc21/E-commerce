@@ -30,12 +30,12 @@ function displayOrderDetails() {
 
     // Display Ordered Products
     const productsContainer = document.getElementById('orderedProducts');
-    let totalAmount = 0;
+    let subtotal = 0;
     orderDetails.products.forEach(product => {
         const productDiv = document.createElement('div');
         productDiv.className = 'd-flex align-items-center py-3 border-bottom';
         const itemTotal = product.price * product.quantity;
-        totalAmount += itemTotal;
+        subtotal += itemTotal;
 
         // Get full product details from products array
         const fullProduct = products.find(p => p.id === product.id) || product;
@@ -57,7 +57,15 @@ function displayOrderDetails() {
         productsContainer.appendChild(productDiv);
     });
 
-    // Display Total Amount
+    // Calculate shipping and tax like in checkout
+    const shipping = subtotal > 50 ? 0 : 5.99;
+    const tax = subtotal * 0.08;
+    const totalAmount = subtotal + shipping + tax;
+
+    // Display amounts
+    document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('shipping').textContent = `$${shipping.toFixed(2)}`;
+    document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
     document.getElementById('totalAmount').textContent = `$${totalAmount.toFixed(2)}`;
 
     // Generate Tracking Number (for demo purposes)

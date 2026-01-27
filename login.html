@@ -126,6 +126,7 @@
     <script src="script.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            updateNavbar();
             const loginForm = document.getElementById('loginForm');
 
             loginForm.addEventListener('submit', function(e) {
@@ -138,6 +139,63 @@
                 }
             });
         });
+
+        function updateNavbar() {
+            const navbarNav = document.getElementById('navbarNav');
+            const user = getCurrentUser();
+            if (user) {
+                // User is logged in, show Profile and Logout
+                navbarNav.innerHTML = `
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html" style="color: #fff;">Home</a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link" href="product-list.html" style="color: #fff;">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html" style="color: #fff;">Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="wishlist.html" style="color: #fff;">Wishlist</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html" style="color: #fff;">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html" style="color: #fff;">Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="profile.html" style="color: #fff;">Profile</a>
+                        </li>
+                    </ul>
+                `;
+            } else {
+                // User is not logged in, show Login and Sign Up
+                navbarNav.innerHTML = `
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html" style="color: #fff;">Home</a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link" href="product-list.html" style="color: #fff;">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html" style="color: #fff;">Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="wishlist.html" style="color: #fff;">Wishlist</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html" style="color: #fff;">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html" style="color: #fff;">Sign Up</a>
+                        </li>
+                    </ul>
+                `;
+            }
+        }
     </script>
 </body>
 </html>

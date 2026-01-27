@@ -1,11 +1,5 @@
-- [ ] Shorten description for product id 1 (Wireless Headphones)
-- [ ] Shorten description for product id 2 (Smartphone)
-- [ ] Shorten description for product id 3 (T-Shirt)
-- [ ] Shorten description for product id 4 (Book: JavaScript Guide)
-- [ ] Shorten description for product id 5 (Garden Tools Set)
-- [ ] Shorten description for product id 6 (Bluetooth Speaker)
-- [ ] Shorten description for product id 7 (Jeans)
-- [ ] Shorten description for product id 8 (Cookbook)
-- [ ] Shorten description for product id 9 (Laptop)
-- [ ] Shorten description for product id 10 (Running Shoes)
-- [ ] Verify changes by running the site and checking product pages
+# TODO: Update Order Success Page to Show Same Amount as Checkout
+
+## Tasks
+- [x] Update order-success.js to calculate total amount including shipping and tax, matching checkout.js logic
+- [x] Test the changes to ensure the amount matches between checkout and order success pages
