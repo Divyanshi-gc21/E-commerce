@@ -108,7 +108,7 @@ function displayProducts(productsToDisplay) {
     productGrid.innerHTML = '';
     productsToDisplay.forEach(product => {
         const card = document.createElement('div');
-        card.className = 'col-lg-3 col-md-4 col-sm-6 mb-4';
+        card.className = 'col-md-3 mb-4';
         card.innerHTML = `
             <div class="card h-100" onclick="window.location.href='product.html?id=${product.id}'">
                 <img src="${product.images[0]}" class="card-img-top" alt="${product.name}" style="height: 200px; object-fit: cover;">
@@ -185,4 +185,9 @@ function removeFromWishlist(productId) {
     if (typeof displayWishlist === 'function') {
         displayWishlist();
     }
+}
+
+function searchProducts(term) {
+    searchTerm = term;
+    filterProducts();
 }

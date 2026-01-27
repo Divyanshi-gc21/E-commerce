@@ -1,4 +1,0 @@
-- [x] Modify buyNow() function in product.js to check login status and redirect accordingly
-  - If not logged in and no users exist (account deleted), redirect to signup.html
-  - If not logged in but users exist, redirect to login.html
-  - If logged in, proceed to checkout.html
